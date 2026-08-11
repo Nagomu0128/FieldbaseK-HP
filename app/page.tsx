@@ -123,14 +123,14 @@ export default function Home() {
       {/* ================= Hero ================= */}
       <section
         ref={heroRef}
-        className="relative flex min-h-svh items-end overflow-hidden bg-ink text-paper"
+        className="relative flex min-h-svh overflow-hidden bg-ink text-paper md:items-end"
       >
-        <div className="hero-media absolute inset-0 will-change-transform">
+        <div className="hero-media absolute inset-0 hidden will-change-transform md:block">
           <Image
             src={topHero}
             alt="滋賀・大津のレンタルキャンピングカー ナッツRV ジョリビー"
             fill
-            sizes="100vw"
+            sizes="(max-width: 767px) 1px, 100vw"
             className="object-cover object-center"
             priority
             placeholder="blur"
@@ -138,7 +138,12 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/25 to-ink/90" />
         </div>
 
-        <Container className="relative z-10 w-full pb-12 pt-44 md:pb-16">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(180deg,#08263a_0%,#096da2_48%,#101713_100%)] md:hidden"
+        />
+
+        <Container className="relative z-10 w-full pb-10 pt-28 md:pb-16 md:pt-44">
           <p
             aria-hidden="true"
             className="hero-fade text-eyebrow mb-6 text-secondary"
@@ -146,12 +151,12 @@ export default function Home() {
             Rental Camping Car — Shiga, Otsu
           </p>
 
-          <h1 className="font-display text-[clamp(2.15rem,7.2vw,4.6rem)] font-black leading-[1.08] tracking-tight">
+          <h1 className="font-display text-[clamp(1.55rem,7.2vw,4.6rem)] font-black leading-[1.08] tracking-tight">
             <span className="hero-mask">
               <span className="hero-line">滋賀・大津の</span>
             </span>
             <span className="hero-mask">
-              <span className="hero-line text-secondary">
+              <span className="hero-line whitespace-nowrap text-secondary">
                 レンタルキャンピングカー
               </span>
             </span>
@@ -181,8 +186,25 @@ export default function Home() {
             </Button>
           </div>
 
+          <div
+            aria-hidden="true"
+            className="relative -mx-4 mt-8 h-[60vw] overflow-hidden sm:-mx-6 md:hidden"
+          >
+            <div className="absolute left-[48%] top-[-60vw] aspect-[1672/941] w-[210vw] max-w-none -translate-x-1/2">
+              <Image
+                src={topHero}
+                alt=""
+                fill
+                sizes="210vw"
+                className="object-cover"
+                placeholder="blur"
+              />
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-b from-ink/15 via-transparent to-ink/70" />
+          </div>
+
           {/* Stats */}
-          <div className="hero-fade mt-16 grid max-w-3xl grid-cols-3 gap-6 border-t border-paper/20 pt-7">
+          <div className="hero-fade mt-8 grid max-w-3xl grid-cols-3 gap-6 border-t border-paper/20 pt-7 md:mt-16">
             {stats.map((stat) => (
               <div key={stat.label}>
                 <div className="flex items-baseline gap-0.5">
