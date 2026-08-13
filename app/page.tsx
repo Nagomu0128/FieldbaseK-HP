@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Container from "@/components/Container";
+import VehicleImageCredit from "@/components/VehicleImageCredit";
 import {
   Truck,
   Wallet,
@@ -61,6 +62,7 @@ export default function Home() {
             placeholder="blur"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/50" />
+          <VehicleImageCredit overlay />
         </div>
 
         {/* Hero Content */}
@@ -268,6 +270,7 @@ export default function Home() {
                 className="object-cover hover:scale-105 transition-transform duration-700"
                 placeholder="blur"
               />
+              <VehicleImageCredit overlay />
             </motion.div>
           </div>
         </Container>
@@ -346,6 +349,7 @@ export default function Home() {
             placeholder="blur"
           />
         </div>
+        <VehicleImageCredit overlay />
 
         <Container className="relative z-10">
           <motion.div

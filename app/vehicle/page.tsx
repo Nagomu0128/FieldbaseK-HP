@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Container from "@/components/Container";
+import VehicleImageCredit from "@/components/VehicleImageCredit";
 import StructuredData from "@/components/seo/StructuredData";
 import {
   Snowflake,
@@ -136,6 +137,7 @@ export default function VehiclePage() {
             placeholder="blur"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+          <VehicleImageCredit overlay />
 
           <Container className="relative h-full flex items-center justify-center">
             <motion.div
@@ -231,6 +233,7 @@ export default function VehiclePage() {
                   className="object-contain bg-white"
                   placeholder="blur"
                 />
+                <VehicleImageCredit overlay />
               </div>
               <div className="grid grid-cols-3 gap-4 mt-8">
                 {[
@@ -300,6 +303,7 @@ export default function VehiclePage() {
                 </motion.div>
               ))}
             </div>
+            <VehicleImageCredit className="mt-4 text-right" />
           </Container>
         </section>
 
@@ -347,6 +351,7 @@ export default function VehiclePage() {
                   className="object-contain"
                   placeholder="blur"
                 />
+                <VehicleImageCredit overlay />
               </motion.div>
 
               <button
