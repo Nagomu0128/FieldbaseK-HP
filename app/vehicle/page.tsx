@@ -11,6 +11,7 @@ import Reveal from "@/components/motion/Reveal";
 import PageIntro from "@/components/site/PageIntro";
 import SectionHeading from "@/components/site/SectionHeading";
 import StructuredData from "@/components/seo/StructuredData";
+import VehicleImageCredit from "@/components/VehicleImageCredit";
 import {
   ArrowRight,
   X,
@@ -216,6 +217,7 @@ export default function VehiclePage() {
                 className="object-contain"
                 placeholder="blur"
               />
+              <VehicleImageCredit overlay />
             </div>
           </Reveal>
 
@@ -270,6 +272,7 @@ export default function VehiclePage() {
               </Reveal>
             ))}
           </div>
+          <VehicleImageCredit className="mt-4 text-right" />
         </Container>
       </section>
 
@@ -324,6 +327,7 @@ export default function VehiclePage() {
                 className="object-contain"
                 placeholder="blur"
               />
+              <VehicleImageCredit overlay />
             </motion.div>
 
             <button
