@@ -60,10 +60,23 @@ export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [hasScheduleError, setHasScheduleError] = useState(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
+    if (
+      [
+        "rentalStartDate",
+        "rentalStartTime",
+        "returnDate",
+        "returnTime",
+      ].includes(e.target.name)
+    ) {
+      setHasScheduleError(false);
+      setSubmitError(null);
+    }
+
     setFormData((currentFormData) => ({
       ...currentFormData,
       [e.target.name]: e.target.value,
@@ -73,6 +86,7 @@ export default function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitError(null);
+    setHasScheduleError(false);
 
     const rentalSchedule = [
       formData.rentalStartDate,
@@ -83,6 +97,7 @@ export default function ContactPage() {
     const hasRentalSchedule = rentalSchedule.some(Boolean);
 
     if (hasRentalSchedule && rentalSchedule.some((value) => !value)) {
+      setHasScheduleError(true);
       setSubmitError(
         "利用日程を入力する場合は、利用開始日・利用開始時刻・返却日・返却時刻をすべて選択してください。"
       );
@@ -98,6 +113,7 @@ export default function ContactPage() {
       );
 
       if (rentalReturn <= rentalStart) {
+        setHasScheduleError(true);
         setSubmitError("返却日時は利用開始日時より後を選択してください。");
         return;
       }
@@ -308,6 +324,12 @@ export default function ContactPage() {
                                 type="date"
                                 value={formData.rentalStartDate}
                                 onChange={handleChange}
+                                aria-invalid={hasScheduleError}
+                                aria-describedby={
+                                  hasScheduleError
+                                    ? "rental-schedule-help rental-schedule-error"
+                                    : "rental-schedule-help"
+                                }
                                 className="mt-2"
                               />
                             </div>
@@ -319,6 +341,12 @@ export default function ContactPage() {
                                 type="time"
                                 value={formData.rentalStartTime}
                                 onChange={handleChange}
+                                aria-invalid={hasScheduleError}
+                                aria-describedby={
+                                  hasScheduleError
+                                    ? "rental-schedule-help rental-schedule-error"
+                                    : "rental-schedule-help"
+                                }
                                 className="mt-2"
                               />
                             </div>
@@ -339,6 +367,12 @@ export default function ContactPage() {
                                 min={formData.rentalStartDate || undefined}
                                 value={formData.returnDate}
                                 onChange={handleChange}
+                                aria-invalid={hasScheduleError}
+                                aria-describedby={
+                                  hasScheduleError
+                                    ? "rental-schedule-help rental-schedule-error"
+                                    : "rental-schedule-help"
+                                }
                                 className="mt-2"
                               />
                             </div>
@@ -355,12 +389,21 @@ export default function ContactPage() {
                                 }
                                 value={formData.returnTime}
                                 onChange={handleChange}
+                                aria-invalid={hasScheduleError}
+                                aria-describedby={
+                                  hasScheduleError
+                                    ? "rental-schedule-help rental-schedule-error"
+                                    : "rental-schedule-help"
+                                }
                                 className="mt-2"
                               />
                             </div>
                           </div>
                         </fieldset>
                       </div>
+                      <p id="rental-schedule-help" className="text-sm text-text-sub">
+                        ※ 利用日程を入力する場合は、4項目すべてを選択してください
+                      </p>
 
                       {/* Message */}
                       <div>
@@ -379,7 +422,12 @@ export default function ContactPage() {
                       </div>
 
                       {submitError && (
-                        <div className="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                        <div
+                          id={hasScheduleError ? "rental-schedule-error" : undefined}
+                          role="alert"
+                          aria-live="assertive"
+                          className="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+                        >
                           {submitError}
                         </div>
                       )}
