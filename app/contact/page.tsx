@@ -51,27 +51,75 @@ export default function ContactPage() {
     name: "",
     email: "",
     phone: "",
-    date: "",
-    days: "",
+    rentalStartDate: "",
+    rentalStartTime: "",
+    returnDate: "",
+    returnTime: "",
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [hasScheduleError, setHasScheduleError] = useState(false);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    setFormData({
-      ...formData,
+    if (
+      [
+        "rentalStartDate",
+        "rentalStartTime",
+        "returnDate",
+        "returnTime",
+      ].includes(e.target.name)
+    ) {
+      setHasScheduleError(false);
+      setSubmitError(null);
+    }
+
+    setFormData((currentFormData) => ({
+      ...currentFormData,
       [e.target.name]: e.target.value,
-    });
+    }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
     setSubmitError(null);
+    setHasScheduleError(false);
+
+    const rentalSchedule = [
+      formData.rentalStartDate,
+      formData.rentalStartTime,
+      formData.returnDate,
+      formData.returnTime,
+    ];
+    const hasRentalSchedule = rentalSchedule.some(Boolean);
+
+    if (hasRentalSchedule && rentalSchedule.some((value) => !value)) {
+      setHasScheduleError(true);
+      setSubmitError(
+        "利用日程を入力する場合は、利用開始日・利用開始時刻・返却日・返却時刻をすべて選択してください。"
+      );
+      return;
+    }
+
+    if (hasRentalSchedule) {
+      const rentalStart = new Date(
+        `${formData.rentalStartDate}T${formData.rentalStartTime}`
+      );
+      const rentalReturn = new Date(
+        `${formData.returnDate}T${formData.returnTime}`
+      );
+
+      if (rentalReturn <= rentalStart) {
+        setHasScheduleError(true);
+        setSubmitError("返却日時は利用開始日時より後を選択してください。");
+        return;
+      }
+    }
+
+    setIsSubmitting(true);
 
     try {
       const response = await fetch("https://formspree.io/f/xykonapw", {
@@ -84,8 +132,10 @@ export default function ContactPage() {
           お名前: formData.name,
           メールアドレス: formData.email,
           電話番号: formData.phone,
-          利用希望日: formData.date,
-          利用日数: formData.days,
+          利用開始日: formData.rentalStartDate,
+          利用開始時刻: formData.rentalStartTime,
+          返却日: formData.returnDate,
+          返却時刻: formData.returnTime,
           お問い合わせ内容: formData.message,
           _replyto: formData.email,
           _subject: `【FieldBase-K】お問い合わせ：${formData.name}様`,
@@ -98,8 +148,10 @@ export default function ContactPage() {
           name: "",
           email: "",
           phone: "",
-          date: "",
-          days: "",
+          rentalStartDate: "",
+          rentalStartTime: "",
+          returnDate: "",
+          returnTime: "",
           message: "",
         });
       } else {
@@ -240,43 +292,119 @@ export default function ContactPage() {
                   </div>
 
                   <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
-                    {/* Date */}
-                    <div>
-                      <Label htmlFor="date" className="text-sm font-bold">
-                        利用希望日
-                      </Label>
-                      <Input
-                        id="date"
-                        name="date"
-                        type="date"
-                        value={formData.date}
-                        onChange={handleChange}
-                        className="mt-2.5"
-                      />
-                    </div>
+                    <fieldset className="rounded-xl border border-border p-4">
+                      <legend className="px-2 text-sm font-bold">
+                        利用開始日時
+                      </legend>
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
+                        <div>
+                          <Label
+                            htmlFor="rentalStartDate"
+                            className="text-sm font-bold"
+                          >
+                            利用開始日
+                          </Label>
+                          <Input
+                            id="rentalStartDate"
+                            name="rentalStartDate"
+                            type="date"
+                            value={formData.rentalStartDate}
+                            onChange={handleChange}
+                            aria-invalid={hasScheduleError}
+                            aria-describedby={
+                              hasScheduleError
+                                ? "rental-schedule-help rental-schedule-error"
+                                : "rental-schedule-help"
+                            }
+                            className="mt-2.5"
+                          />
+                        </div>
+                        <div>
+                          <Label
+                            htmlFor="rentalStartTime"
+                            className="text-sm font-bold"
+                          >
+                            利用開始時刻
+                          </Label>
+                          <Input
+                            id="rentalStartTime"
+                            name="rentalStartTime"
+                            type="time"
+                            value={formData.rentalStartTime}
+                            onChange={handleChange}
+                            aria-invalid={hasScheduleError}
+                            aria-describedby={
+                              hasScheduleError
+                                ? "rental-schedule-help rental-schedule-error"
+                                : "rental-schedule-help"
+                            }
+                            className="mt-2.5"
+                          />
+                        </div>
+                      </div>
+                    </fieldset>
 
-                    {/* Days */}
-                    <div>
-                      <Label htmlFor="days" className="text-sm font-bold">
-                        利用日数
-                      </Label>
-                      <select
-                        id="days"
-                        name="days"
-                        value={formData.days}
-                        onChange={handleChange}
-                        className="mt-2.5 flex h-12 w-full rounded-lg border border-border bg-white px-4 text-base transition-colors hover:border-ink/30 focus-visible:border-secondary focus-visible:outline-none"
-                      >
-                        <option value="">選択してください</option>
-                        <option value="1泊2日">1泊2日</option>
-                        <option value="2泊3日">2泊3日</option>
-                        <option value="3泊4日">3泊4日</option>
-                        <option value="4泊5日">4泊5日</option>
-                        <option value="5泊以上">5泊以上</option>
-                        <option value="未定">未定</option>
-                      </select>
-                    </div>
+                    <fieldset className="rounded-xl border border-border p-4">
+                      <legend className="px-2 text-sm font-bold">
+                        返却日時
+                      </legend>
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
+                        <div>
+                          <Label
+                            htmlFor="returnDate"
+                            className="text-sm font-bold"
+                          >
+                            返却日
+                          </Label>
+                          <Input
+                            id="returnDate"
+                            name="returnDate"
+                            type="date"
+                            min={formData.rentalStartDate || undefined}
+                            value={formData.returnDate}
+                            onChange={handleChange}
+                            aria-invalid={hasScheduleError}
+                            aria-describedby={
+                              hasScheduleError
+                                ? "rental-schedule-help rental-schedule-error"
+                                : "rental-schedule-help"
+                            }
+                            className="mt-2.5"
+                          />
+                        </div>
+                        <div>
+                          <Label
+                            htmlFor="returnTime"
+                            className="text-sm font-bold"
+                          >
+                            返却時刻
+                          </Label>
+                          <Input
+                            id="returnTime"
+                            name="returnTime"
+                            type="time"
+                            min={
+                              formData.returnDate === formData.rentalStartDate
+                                ? formData.rentalStartTime || undefined
+                                : undefined
+                            }
+                            value={formData.returnTime}
+                            onChange={handleChange}
+                            aria-invalid={hasScheduleError}
+                            aria-describedby={
+                              hasScheduleError
+                                ? "rental-schedule-help rental-schedule-error"
+                                : "rental-schedule-help"
+                            }
+                            className="mt-2.5"
+                          />
+                        </div>
+                      </div>
+                    </fieldset>
                   </div>
+                  <p id="rental-schedule-help" className="text-sm text-text-sub">
+                    ※ 利用日程を入力する場合は、4項目すべてを選択してください
+                  </p>
 
                   {/* Message */}
                   <div>
@@ -296,7 +424,12 @@ export default function ContactPage() {
                   </div>
 
                   {submitError && (
-                    <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                    <div
+                      id={hasScheduleError ? "rental-schedule-error" : undefined}
+                      role="alert"
+                      aria-live="assertive"
+                      className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+                    >
                       {submitError}
                     </div>
                   )}
@@ -318,7 +451,6 @@ export default function ContactPage() {
 
                   <p className="text-center text-sm leading-relaxed text-text-sub">
                     ※ 必須項目は必ずご入力ください
-                    <br />※ 通常1〜2営業日以内にご返信いたします
                   </p>
                 </form>
               </div>
@@ -390,6 +522,9 @@ export default function ContactPage() {
                     <div className="pt-3">
                       <span className="text-paper/60">不定休</span>
                     </div>
+                    <p className="mt-4 border-t border-line-dark pt-4 leading-relaxed text-paper/70">
+                      副業として運営しているため、お問い合わせへのご返信に数日いただく場合がございます。あらかじめご了承ください。
+                    </p>
                   </div>
                 </div>
               </Reveal>

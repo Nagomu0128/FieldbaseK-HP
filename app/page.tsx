@@ -12,6 +12,7 @@ import Parallax from "@/components/motion/Parallax";
 import CountUp from "@/components/motion/CountUp";
 import Marquee from "@/components/motion/Marquee";
 import SectionHeading from "@/components/site/SectionHeading";
+import VehicleImageCredit from "@/components/VehicleImageCredit";
 import {
   Truck,
   Wallet,
@@ -142,6 +143,10 @@ export default function Home() {
           aria-hidden="true"
           className="absolute inset-0 bg-[linear-gradient(180deg,#08263a_0%,#096da2_48%,#101713_100%)] md:hidden"
         />
+        <VehicleImageCredit
+          overlay
+          className="bottom-auto top-24 hidden md:block"
+        />
 
         <Container className="relative z-10 w-full pb-10 pt-28 md:pb-16 md:pt-44">
           <p
@@ -202,6 +207,7 @@ export default function Home() {
             </div>
             <div className="absolute inset-0 bg-gradient-to-b from-ink/15 via-transparent to-ink/70" />
           </div>
+          <VehicleImageCredit className="hero-fade mt-2 text-right text-paper/70 md:hidden" />
 
           {/* Stats */}
           <div className="hero-fade mt-8 grid max-w-3xl grid-cols-3 gap-6 border-t border-paper/20 pt-7 md:mt-16">
@@ -292,7 +298,7 @@ export default function Home() {
       <section className="overflow-hidden bg-ink py-24 text-paper md:py-36">
         <Container>
           <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-20">
-            <Reveal className="order-2 lg:order-1">
+            <Reveal className="relative order-2 lg:order-1">
               <Parallax className="aspect-[4/3] rounded-2xl lg:aspect-[4/5]">
                 <Image
                   src={exteriorSlide01}
@@ -303,6 +309,7 @@ export default function Home() {
                   placeholder="blur"
                 />
               </Parallax>
+              <VehicleImageCredit overlay />
             </Reveal>
 
             <div className="order-1 lg:order-2">
