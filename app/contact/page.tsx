@@ -297,50 +297,34 @@ export default function ContactPage() {
                         利用開始日時
                       </legend>
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
-                        <div>
-                          <Label
-                            htmlFor="rentalStartDate"
-                            className="text-sm font-bold"
-                          >
-                            利用開始日
-                          </Label>
-                          <Input
-                            id="rentalStartDate"
-                            name="rentalStartDate"
-                            type="date"
-                            value={formData.rentalStartDate}
-                            onChange={handleChange}
-                            aria-invalid={hasScheduleError}
-                            aria-describedby={
-                              hasScheduleError
-                                ? "rental-schedule-help rental-schedule-error"
-                                : "rental-schedule-help"
-                            }
-                            className="mt-2.5"
-                          />
-                        </div>
-                        <div>
-                          <Label
-                            htmlFor="rentalStartTime"
-                            className="text-sm font-bold"
-                          >
-                            利用開始時刻
-                          </Label>
-                          <Input
-                            id="rentalStartTime"
-                            name="rentalStartTime"
-                            type="time"
-                            value={formData.rentalStartTime}
-                            onChange={handleChange}
-                            aria-invalid={hasScheduleError}
-                            aria-describedby={
-                              hasScheduleError
-                                ? "rental-schedule-help rental-schedule-error"
-                                : "rental-schedule-help"
-                            }
-                            className="mt-2.5"
-                          />
-                        </div>
+                        <Input
+                          id="rentalStartDate"
+                          name="rentalStartDate"
+                          type="date"
+                          value={formData.rentalStartDate}
+                          onChange={handleChange}
+                          aria-label="利用開始日"
+                          aria-invalid={hasScheduleError}
+                          aria-describedby={
+                            hasScheduleError
+                              ? "rental-schedule-help rental-schedule-error"
+                              : "rental-schedule-help"
+                          }
+                        />
+                        <Input
+                          id="rentalStartTime"
+                          name="rentalStartTime"
+                          type="time"
+                          value={formData.rentalStartTime}
+                          onChange={handleChange}
+                          aria-label="利用開始時刻"
+                          aria-invalid={hasScheduleError}
+                          aria-describedby={
+                            hasScheduleError
+                              ? "rental-schedule-help rental-schedule-error"
+                              : "rental-schedule-help"
+                          }
+                        />
                       </div>
                     </fieldset>
 
@@ -349,56 +333,40 @@ export default function ContactPage() {
                         返却日時
                       </legend>
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
-                        <div>
-                          <Label
-                            htmlFor="returnDate"
-                            className="text-sm font-bold"
-                          >
-                            返却日
-                          </Label>
-                          <Input
-                            id="returnDate"
-                            name="returnDate"
-                            type="date"
-                            min={formData.rentalStartDate || undefined}
-                            value={formData.returnDate}
-                            onChange={handleChange}
-                            aria-invalid={hasScheduleError}
-                            aria-describedby={
-                              hasScheduleError
-                                ? "rental-schedule-help rental-schedule-error"
-                                : "rental-schedule-help"
-                            }
-                            className="mt-2.5"
-                          />
-                        </div>
-                        <div>
-                          <Label
-                            htmlFor="returnTime"
-                            className="text-sm font-bold"
-                          >
-                            返却時刻
-                          </Label>
-                          <Input
-                            id="returnTime"
-                            name="returnTime"
-                            type="time"
-                            min={
-                              formData.returnDate === formData.rentalStartDate
-                                ? formData.rentalStartTime || undefined
-                                : undefined
-                            }
-                            value={formData.returnTime}
-                            onChange={handleChange}
-                            aria-invalid={hasScheduleError}
-                            aria-describedby={
-                              hasScheduleError
-                                ? "rental-schedule-help rental-schedule-error"
-                                : "rental-schedule-help"
-                            }
-                            className="mt-2.5"
-                          />
-                        </div>
+                        <Input
+                          id="returnDate"
+                          name="returnDate"
+                          type="date"
+                          min={formData.rentalStartDate || undefined}
+                          value={formData.returnDate}
+                          onChange={handleChange}
+                          aria-label="返却日"
+                          aria-invalid={hasScheduleError}
+                          aria-describedby={
+                            hasScheduleError
+                              ? "rental-schedule-help rental-schedule-error"
+                              : "rental-schedule-help"
+                          }
+                        />
+                        <Input
+                          id="returnTime"
+                          name="returnTime"
+                          type="time"
+                          min={
+                            formData.returnDate === formData.rentalStartDate
+                              ? formData.rentalStartTime || undefined
+                              : undefined
+                          }
+                          value={formData.returnTime}
+                          onChange={handleChange}
+                          aria-label="返却時刻"
+                          aria-invalid={hasScheduleError}
+                          aria-describedby={
+                            hasScheduleError
+                              ? "rental-schedule-help rental-schedule-error"
+                              : "rental-schedule-help"
+                          }
+                        />
                       </div>
                     </fieldset>
                   </div>
